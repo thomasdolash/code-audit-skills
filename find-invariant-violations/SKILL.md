@@ -34,17 +34,22 @@ plainly that preservation remains unproven.**
 2. **Choose its boundary and quantify it.** Does it hold at all intermediate steps, only
    between public calls, or only after successful commit? Specify valid inputs and
    exceptions. Temporary internal violations may be intentional.
-3. **Identify the base case and every mutating operation.** Follow creation, update,
+3. **Check every public entry point for bypass.** A private path that preserves the
+   invariant is not enough. Enumerate the public operations that mutate the guarded state
+   and confirm each one establishes the property or routes through the one place that does.
+   A public entry that can reach the mutation without the enforcement is a finding even
+   when no current caller uses it.
+4. **Identify the base case and every mutating operation.** Follow creation, update,
    deletion, move, split, merge, reset, rollback, and recovery, including mutations in
    helpers. An invariant is preserved only if initialization establishes it and each
    reachable transition preserves or restores it at the required boundary.
-4. **Attack the weakest paths.** Empty and singleton inputs, duplicates, collisions,
+5. **Attack the weakest paths.** Empty and singleton inputs, duplicates, collisions,
    repeated application, partial failure, conditional skips, early returns, and boundary
    values often reveal violations. Trace both data and counts, not only control flow.
-5. **Construct a minimal counterexample.** Name the starting valid state, operation
+6. **Construct a minimal counterexample.** Name the starting valid state, operation
    sequence, resulting state, and exact property broken. Use a small test or trace when
    available; otherwise mark the result as reasoned, not executed.
-6. **Check whether the property is genuinely required.** Distinguish an incorrect result
+7. **Check whether the property is genuinely required.** Distinguish an incorrect result
    from a valid alternative ordering, intentional deduplication, or an intermediate state
    that is repaired before exposure. Do not treat a missing assertion or lack of a formal
    proof as a confirmed bug.
@@ -57,6 +62,9 @@ plainly that preservation remains unproven.**
 - **Structural changes: confirm first.** Changing ownership, data models, transactional
   boundaries, or algorithm structure can alter observable behavior. Show the
   counterexample and propose the smallest correct repair before rewriting.
+- **Route every public entry through the enforcement.** Where a public operation can reach
+  the mutation without the invariant, move the check to the entry point or make the internal
+  path unreachable, and keep the repair at the one place that owns the property.
 - **Preserve intent over current output.** If the existing output is wrong, a fix need not
   reproduce it. Do not impose stricter invariants than the domain requires.
 

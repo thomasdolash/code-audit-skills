@@ -43,6 +43,10 @@ rarely worth replacing, while an O(n log n) repeated in a hot path may be critic
    - a full rebuild or invalidation where an incremental update would do
    - the same sort, filter, or aggregation repeated instead of done once
    - cost that multiplies across layers: an O(n) step inside an O(m) loop
+   - polling that re-reads the whole state at a fixed interval to notice a small change
+   - invalidation that clears a cache or rebuilds a view wider than the mutated key
+   - event fanout that recomputes every listener for a change affecting one
+   - idle overhead that runs on a timer whether or not work arrives
 
 4. **Decide whether the growth is necessary.** Compare against the real alternatives: an
    index or hash set, batching instead of per-item calls, a cache or memoisation, an
@@ -72,6 +76,10 @@ rarely worth replacing, while an O(n log n) repeated in a hot path may be critic
   and its invalidation, changing a query strategy, or rewriting an algorithm moves memory,
   ordering, and ownership. Show the cost before and after, with the assumptions, and get
   agreement before rewriting.
+- **Idle and invalidation cost counts.** A timer that wakes an idle system, a cache cleared
+  wider than the mutated key, and an event published to listeners that cannot be affected are
+  costs even when no request is slow. State the input dimension: time, subscribers, or
+  invalidation width.
 - **Preserve behavior unless the behavior is the bug.** Keep observable ordering,
   duplicate handling, equality semantics, and error paths. Do not optimize a path you were
   not asked about.

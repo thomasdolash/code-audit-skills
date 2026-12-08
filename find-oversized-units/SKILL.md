@@ -24,6 +24,10 @@ accumulation of unrelated responsibilities in one module.
 
 A finding is not "file too long". **For each finding, name the responsibilities present, whether they separate cleanly, and the boundaries you would draw, or give an explicit reason the size is right.** A big declarative table, a generated file, and a vendored dependency are not findings. A coherent 900-line operator registry is not the same as a 900-line file that initializes a device, allocates resources, compiles shaders, and schedules work.
 
+A unit under every threshold can still be the finding. It gained a second actor, a second
+external contract, or a new lifecycle since it was last reviewed. Responsibility growth
+precedes size growth, so report the growth while the line count is still small.
+
 ## Procedure
 
 1. **Inventory the files mechanically before judging any of them.** For each: path,

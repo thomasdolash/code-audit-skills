@@ -54,7 +54,14 @@ sources and a reachable behavior that exposes the disagreement.**
    real path to the incorrect observable result. A possible call in isolation is not
    enough if the system cannot reach it. If the authority is genuinely unresolved, report a
    decision needed instead of declaring one implementation wrong.
-7. **Name the owner of the contract and the place it should be enforced.** Say which layer
+7. **Establish parity with any upstream contract the component mirrors.** Where the
+   implementation replaces, wraps or imitates an external reference (a dependency, a
+   protocol, a platform library, an earlier version), enumerate the behaviors the
+   reference guarantees and check each against the local implementation. Every difference
+   must be a deliberate deviation with a named reason and the condition that would restore
+   parity, or it is a defect in the parity claim. Upstream is a contract authority, not an
+   oracle that overrides the project's stated intent.
+8. **Name the owner of the contract and the place it should be enforced.** Say which layer
    must validate, normalize, reject, translate, or preserve the semantics, and which tests
    should anchor the shared interpretation. Establish the property once at the trusted
    boundary, or strengthen the API contract or the type, rather than scattering redundant
@@ -70,6 +77,9 @@ sources and a reachable behavior that exposes the disagreement.**
   meanings, dropping legacy support, accepting narrower input, introducing sorting, or
   altering ownership requires explicit agreement, so show the failing path and the intended
   contract first.
+- **An intentional deviation from upstream is a contract, not drift.** Record it beside the
+  mechanism with the behavior, the reason, and the condition that would restore parity. An
+  unrecorded divergence is a finding even when the local behavior looks preferable.
 - **Correctness outranks implementation parity, and do not mask broken upstream intent.**
   Matching an existing result is not compliance if that result violates intent, and sorting
   inside every consumer may hide a producer defect and change semantics, so prove which layer

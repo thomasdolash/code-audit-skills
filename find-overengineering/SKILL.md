@@ -34,6 +34,10 @@ A finding is not "this looks defensive". **For each piece of protection, report 
    project's own config or its own database is inside the boundary and is a candidate.
    Anything from outside is not.
 
+   For an abstraction, count the implementations and call sites and name the concrete change
+   that would force it to grow. One implementation with no named near-term second is a
+   candidate; so is an interface layer whose only job is to pass a call through.
+
 3. **Test the case's reachability before calling it impossible.** Construct it, grep the
    callers, look for the input that produces it, check the defect history for an incident.
    "Defensive" is not evidence that the case occurs, and neither is your inability to imagine
@@ -63,6 +67,10 @@ A finding is not "this looks defensive". **For each piece of protection, report 
   and let the owner decide.
 - **Never roll back a boundary check.** Validation, escaping and authorization on untrusted
   input stay, whatever their cost.
+- **An abstraction is justified by demonstrated reuse, not by imagined reuse.** Count its
+  implementations, call sites and the concrete change that would force it to grow. One
+  implementation with no named near-term second is a candidate for removal, whatever the
+  interface promises.
 - **Prefer deletion, and prefer narrowing to deleting.** One boundary check beats five
   interior ones; the smallest correct defense is the one that cannot drift.
 

@@ -1,6 +1,6 @@
 # Code audit skills
 
-Twenty-two skills. Twenty-one audit a codebase for one named class of defect and report a
+Twenty-four skills. Twenty-three audit a codebase for one named class of defect and report a
 checkable artifact. `audit-sweep` runs the ones that apply to a target and merges the
 findings into one ranked report.
 
@@ -47,6 +47,7 @@ Two conventions make a report readable:
 | `find-invariant-violations` | properties that must hold across every operation, and the paths that break them |
 | `find-data-flow-integrity` | data that keeps its type and loses its meaning across stages |
 | `find-duplicate-code` | the same rule implemented more than once; copies that have already drifted |
+| `find-reinvented-capabilities` | a capability rebuilt although a dependency, framework or runtime already provides it |
 | `find-liveness-defects` | work that can stay pending forever; starvation, livelock, deadlock |
 | `find-numerical-instability` | finite-precision failures; cancellation, overflow, unstable reductions |
 | `find-contract-inconsistencies` | components that agree on types but not on what an operation promises |
@@ -57,6 +58,7 @@ Two conventions make a report readable:
 | `find-unbounded-growth` | anything sized by runtime rather than by the work in hand |
 | `find-complex-functions` | functions doing more than one thing, or harder to follow than the job requires |
 | `find-oversized-units` | files and modules past the size where one change can be understood in one place |
+| `find-responsibility-violations` | a responsibility misplaced, duplicated, bypassed or leaked |
 | `find-overengineering` | protective code that costs more than the case it protects; roll it back, keep the boundary checks |
 | `find-verification-adequacy` | checks that cannot fail; the slop catalogue and per-case cost ranking |
 | `find-redundant-checks` | checks that cost more than they catch; subsumption proved before anything is removed |

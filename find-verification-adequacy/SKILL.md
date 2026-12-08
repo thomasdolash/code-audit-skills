@@ -17,7 +17,7 @@ behavior it claims to protect. Worse, it displaces the test that would have caug
 bug: the case looks covered, so nobody writes the real one. This is how a suite grows
 without its fault detection moving. It gets slower while it stops proving anything.
 
-A finding is not "coverage is low". **For each check, name the transformation of the code that would make it fail, or conclude that none exists.** When fixing a bug, it is the input that fails before the fix and passes after. Without that, the fix is unproven.
+A finding is not "coverage is low". **For each check, name the transformation of the code that would make it fail, or conclude that none exists.** When fixing a bug, it is the input that fails before the fix and passes after. Without that, the fix is unproven. That reproduction is temporary evidence unless it alone catches a break no other case does.
 
 ## Procedure
 
@@ -57,6 +57,10 @@ A finding is not "coverage is low". **For each check, name the transformation of
    - **driving a full render, encode or round trip to check a number the project's own
      data decides**: that claim belongs on the data, with one smoke case that the real
      library accepts it
+   - **an inherited test contract that re-asserts the reference implementation's behavior**
+     (a ported upstream suite) without naming which behavior the project intentionally changed
+   - **a numerical oracle that runs the same library the code under test uses**, so an error
+     common to both cancels out; the witness is a value derived independently by hand
    - asserting only that nothing was raised, or nothing at all beyond being executed
 
 4. **Check the cases the claim needs.** The boundary inputs (empty, single, last,
@@ -73,10 +77,16 @@ A finding is not "coverage is low". **For each check, name the transformation of
 
 ## Fixing
 
+- **Prefer amending to adding.** Where a case already makes this claim, extend it with the missing
+  input instead of adding a sibling, and a standalone case names the break it alone catches.
 - **Repairing a check is the fix here.** Tighten one that asserts the arrangement into one
   that asserts the outcome; replace a re-derived expectation with a value derived by hand;
   add the boundary or failure case that is missing; isolate a test that shares state. Write
   the case when it is asked for.
+- **Inherited suites prove parity, not correctness.** When a case was carried over from an
+  upstream or reference implementation, name which of its assertions the project still
+  intends and which it intentionally superseded. A ported case that was never re-derived
+  guards the old contract, not this one.
 - **Hand the running back.** Per the standing rule, do not run the suite on your own
   initiative. Describe the command, the expected outcome and what a failure would mean, and
   let the user run it.
@@ -104,10 +114,14 @@ plus expected outcome that would.
 Close with four buckets:
 
 - **Repaired**: the check now fails when the code is wrong.
-- **Proposed**: the case to add, with its input and expected outcome.
+- **Proposed**: the case to add, naming the break it alone catches and the case it extends or
+  supersedes. A proposal missing either is an addition the corpus has not earned.
 - **Cannot fail as written**: recommend repairing it, and say whether its claim is
   guarded elsewhere (which makes it `find-redundant-checks`' business, not a quiet delete).
 - **Not covered**: a behavior with no check at all.
+
+Close by stating the corpus delta, cases added and removed, the way `find-redundant-checks` does: a
+suite cannot grow by addition alone.
 
 **Ask of every check what change to the code would make the check fail.**
 

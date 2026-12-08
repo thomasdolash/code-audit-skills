@@ -1,6 +1,6 @@
 ---
 name: find-redundant-checks
-description: Find checks that cost more than they catch: cases subsumed by another, near-duplicates under different names, cases whose claim is already guarded at a cheaper level, tests of a feature that no longer exists, and setup patterns that run everywhere. Use when a suite takes too long for what it proves, when asked which tests can go, when a level duplicates another, when the same claim is checked twice, or before deleting, demoting or rewriting cases. Coverage equality is not redundancy; nothing is removed without a subsumption proof and a restore path.
+description: Find checks that cost more than they catch: cases subsumed by another, near-duplicates under different names, cases whose claim is already guarded at a cheaper level, tests of a feature that no longer exists, and setup patterns that run everywhere. Use when a suite takes too long for what it proves, when asked which tests can go, when a level duplicates another, when the same claim is checked twice, or before deleting, demoting or rewriting cases. Coverage equality is not redundancy: a sibling pair is removed on a subsumption proof, a stronger case that covers the class on the class coverage alone, and an added case is held to its own admission standard.
 license: MIT
 ---
 
@@ -23,6 +23,12 @@ mirror failure is as common. A suite is declared redundant and cut to a fast set
 longer catches anything.
 
 A finding is not "these look duplicated". **For each case, report the claim it makes, the break that reddens it, and where that claim stays covered afterwards, or say explicitly to keep it.** A case that has never failed is not thereby worthless. It usually guards low-churn, stable code. Investigate churn and risk, and never delete on the strength of a green record.
+
+## Admission
+
+Removal is expensive here on purpose, and a suite that is only ever added to fails the same way. A
+proposed case is held to the admission standard in `prevent-defects.md`, and the finding states the
+corpus delta it asks for.
 
 ## Procedure
 
@@ -86,7 +92,9 @@ A finding is not "these look duplicated". **For each case, report the claim it m
   deletions, each landing on a suite where its replacement already passes, then tiers last,
   so a tier holds only cases that survived the cuts. One commit per batch; a red batch is
   reverted and diagnosed from the reverted state, then retried smaller.
-- **Deletion is destructive, so it has a ladder.** Quarantine first: skip the case with the
+- **Deletion is destructive, so a corpus-wide pass has a ladder.** A case removed in the same
+  change that adds the case covering its class needs none, because the replacement lands with it;
+  a case cut on its own does. Quarantine first: skip the case with the
   reason and an audit-row id, or mark it deprecated, so it stops running but stays
   restorable. Then the owner approves the cohort; an agent never deletes tests on its own
   reading. Then an observation window runs with the cohort quarantined and watches for the

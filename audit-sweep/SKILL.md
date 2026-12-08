@@ -12,7 +12,7 @@ reporting separately.
 
 ## The set
 
-Twenty-one audits in seven groups. Read the group first: it decides what a project needs.
+Twenty-three audits in eight groups. Read the group first: it decides what a project needs.
 
 **Failure and state**
 
@@ -63,6 +63,13 @@ Twenty-one audits in seven groups. Read the group first: it decides what a proje
 | `find-oversized-units` | a file or module doing too much |
 | `find-overengineering` | protection that costs more than the case it guards |
 
+**Architecture and reuse**
+
+| audit | catches |
+| --- | --- |
+| `find-responsibility-violations` | a responsibility misplaced, duplicated, bypassed or leaked |
+| `find-reinvented-capabilities` | a capability rebuilt although a dependency already provides it |
+
 **Checks**
 
 | audit | catches |
@@ -75,8 +82,10 @@ Twenty-one audits in seven groups. Read the group first: it decides what a proje
 Read the target before choosing anything. What it is determines how the sweep runs:
 
 - **Which audits apply.** No tests means no audit from **Checks**. No concurrency means no
-  audit from **Concurrency and time**. No persistence means no atomicity audit. Say which
-  you dropped, and why, one line each.
+  audit from **Concurrency and time**. Atomicity does not depend on persistence: an
+  in-memory transaction, a resource transfer or an effect applied twice still needs
+  `find-failure-atomicity`, so drop it only when no operation can fail between its
+  sub-steps. Say which you dropped, and why, one line each.
 - **How the work splits.** By module, by audit, by subsystem, whatever the tree and the
   request suggest. One pass or many. Serial or parallel. A small tree does not need lanes.
 - **How much is read.** A diff review reads the diff and what it reaches; a whole-repo
@@ -101,6 +110,8 @@ Do not impose a roster, a lane count or a phase order. State your choice in a li
   | work that never completes | `find-liveness-defects` |
   | growth per call | `find-scaling-costs` |
   | growth per runtime | `find-unbounded-growth` |
+  | a responsibility misplaced or held by two owners | `find-responsibility-violations` |
+  | a capability rebuilt that a dependency already provides | `find-reinvented-capabilities` |
   | a check that cannot fail | `find-verification-adequacy` |
   | a check that costs more than it catches | `find-redundant-checks` |
 
@@ -114,3 +125,5 @@ Do not impose a roster, a lane count or a phase order. State your choice in a li
 
 Report first. Fix on approval, worst first, one editor per file. Do not edit during the
 sweep.
+
+A finding does not by itself require a permanent case. The fix is proven by the cheapest check that catches the break, and the corpus delta is stated with the finding; `prevent-defects.md` carries that standard.
