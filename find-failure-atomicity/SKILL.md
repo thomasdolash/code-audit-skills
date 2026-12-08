@@ -33,7 +33,10 @@ behavior it violates.**
    durable, and idempotent.
 3. **Place an interruption after each effect.** Consider exceptions, timeout, cancellation,
    lost response, process termination, and retry. Trace what survives and what cleanup
-   actually runs; `finally` does not run after every kind of crash.
+   actually runs; `finally` does not run after every kind of crash. Include reentrant
+   observers and synchronous callbacks as interruption points: an event handler, a
+   subscriber or an overridden method can observe or change state between two effects on one
+   thread, and single-threaded code is not thereby atomic.
 4. **Follow recovery and retry end to end.** Check whether recovery can distinguish "not
    applied" from "applied but acknowledgment lost." Verify deduplication keys, commit
    markers, outbox/inbox records, or compensations against actual persistence boundaries.

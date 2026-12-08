@@ -1,6 +1,6 @@
 # Code audit skills
 
-Twenty-four skills. Twenty-three audit a codebase for one named class of defect and report a
+Twenty-six skills. Twenty-five audit a codebase for one named class of defect and report a
 checkable artifact. `audit-sweep` runs the ones that apply to a target and merges the
 findings into one ranked report.
 
@@ -53,6 +53,7 @@ Two conventions make a report readable:
 | `find-contract-inconsistencies` | components that agree on types but not on what an operation promises |
 | `find-error-integrity` | failures that never surface; swallowed errors, faults returned as empty results |
 | `find-resource-lifecycle` | a handle, lock or listener released on all but one path |
+| `find-reference-lifetime` | a reference that outlives the storage or identity it points to |
 | `find-accepted-but-ignored` | input accepted and never acted on; a key nothing reads |
 | `find-nondeterminism` | output that varies between runs although the input did not |
 | `find-unbounded-growth` | anything sized by runtime rather than by the work in hand |
@@ -61,6 +62,7 @@ Two conventions make a report readable:
 | `find-responsibility-violations` | a responsibility misplaced, duplicated, bypassed or leaked |
 | `find-overengineering` | protective code that costs more than the case it protects; roll it back, keep the boundary checks |
 | `find-verification-adequacy` | checks that cannot fail; the slop catalogue and per-case cost ranking |
+| `find-verification-integrity` | results that are not evidence of the code under test; stale artifacts, silent exclusions, empty runs |
 | `find-redundant-checks` | checks that cost more than they catch; subsumption proved before anything is removed |
 
 

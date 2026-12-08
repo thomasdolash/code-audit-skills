@@ -12,7 +12,7 @@ reporting separately.
 
 ## The set
 
-Twenty-three audits in eight groups. Read the group first: it decides what a project needs.
+Twenty-five audits in eight groups. Read the group first: it decides what a project needs.
 
 **Failure and state**
 
@@ -41,6 +41,7 @@ Twenty-three audits in eight groups. Read the group first: it decides what a pro
 | `find-invariant-violations` | a property broken across operations |
 | `find-duplicate-code` | one rule written twice, and drifting |
 | `find-accepted-but-ignored` | input accepted and never acted on |
+| `find-reference-lifetime` | a reference that outlives its storage or identity |
 
 **Numbers**
 
@@ -75,6 +76,7 @@ Twenty-three audits in eight groups. Read the group first: it decides what a pro
 | audit | catches |
 | --- | --- |
 | `find-verification-adequacy` | a check that cannot fail |
+| `find-verification-integrity` | a result that is not evidence of the code under test |
 | `find-redundant-checks` | a check that costs more than it catches |
 
 ## The project decides the shape
@@ -103,6 +105,8 @@ Do not impose a roster, a lane count or a phase order. State your choice in a li
   | a failure nobody can see | `find-error-integrity` |
   | partial state after a failure | `find-failure-atomicity` |
   | a value that loses its meaning in transit | `find-data-flow-integrity` |
+  | a reference outliving its storage or identity | `find-reference-lifetime` |
+  | a green result that is not evidence of the code under test | `find-verification-integrity` |
   | one rule written twice | `find-duplicate-code` |
   | two valid meanings at one boundary | `find-boundary-semantics` |
   | a promise one layer never keeps | `find-contract-inconsistencies` |

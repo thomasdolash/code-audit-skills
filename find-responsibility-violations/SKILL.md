@@ -32,7 +32,10 @@ that would need the wrong knowledge.**
 
 2. **Trace every reader, writer, lifecycle operation and public entry point.** Follow each
    public path to the place the fact is committed, and each consumer back from the result it
-   depends on. A responsibility is not owned until one place enforces it on every path.
+   depends on. A responsibility is not owned until one place enforces it on every path. For
+   each committed transition, also name its secondary obligations: notification, invalidation,
+   cleanup and dependent-state maintenance. A transition that leaves one of them to a caller or
+   to a second component is the finding.
 
 3. **Test for bypass.** Can a caller reach the internal commitment mechanism without the
    component that owns the lifecycle, the invariant or the authorization? A public

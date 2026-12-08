@@ -59,7 +59,10 @@ sources and a reachable behavior that exposes the disagreement.**
    protocol, a platform library, an earlier version), enumerate the behaviors the
    reference guarantees and check each against the local implementation. Every difference
    must be a deliberate deviation with a named reason and the condition that would restore
-   parity, or it is a defect in the parity claim. Upstream is a contract authority, not an
+   parity, or it is a defect in the parity claim. Judge each independently meaningful clause
+   on its own: an intentional deviation covers the clause it names, not a neighboring
+   requirement the implementation never satisfied, and an unsupported clause disguised as a
+   deviation is the finding. Upstream is a contract authority, not an
    oracle that overrides the project's stated intent.
 8. **Name the owner of the contract and the place it should be enforced.** Say which layer
    must validate, normalize, reject, translate, or preserve the semantics, and which tests

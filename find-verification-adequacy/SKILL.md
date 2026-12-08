@@ -50,6 +50,10 @@ A finding is not "coverage is low". **For each check, name the transformation of
      variants asserted merely to differ where order or direction is the claim**
    - asserting call counts or internal ordering instead of the outcome
    - expecting an error type without establishing the condition that produces it
+   - **a discarded operation status**: the call's result is never checked, and the test
+     asserts an output the failed operation left stale
+   - **a failure case that returns before the first mutation**, so the partial state it
+     claims to guard is never reached
    - a `try`/`except` or `catch` that swallows the failure the test meant to observe
    - mocking the unit under test, so the double is verified and the code is not
    - **a case that re-implements the production loop in its own body**, so it stays green
@@ -64,8 +68,8 @@ A finding is not "coverage is low". **For each check, name the transformation of
    - asserting only that nothing was raised, or nothing at all beyond being executed
 
 4. **Check the cases the claim needs.** The boundary inputs (empty, single, last,
-   overflowing), the failure path, and, if a regression was recently fixed, the exact
-   input that reproduced it.
+   overflowing), the failure path, a failure after an earlier step succeeded, and, if a
+   regression was recently fixed, the exact input that reproduced it.
 
 5. **Check isolation:** shared fixtures, module-level state, singletons, clock or
    randomness, filesystem or network dependence, and ordering between tests. A pair that

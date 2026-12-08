@@ -118,6 +118,10 @@ catch (error) {
   the same comparator and domain as the consumer, or the input is rejected.
 - **Data that crosses a stage carries a stable identity, not a position.** Remap indices when
   the domain changes; do not alias one mutable object across records.
+- **A borrowed reference is valid only while its owner and storage remain valid.** Trace every
+  intervening mutation, recursive call, callback, suspension and structural change. Reacquire
+  through stable identity, or retain owned data, when validity cannot be established; weak
+  ownership is not a lifetime guarantee.
 - **An invariant is derived from intent and preserved in every mutating path:** create,
   update, delete, merge, rollback, recovery.
 - **One rule has one home.** Merge only what changes together; a merge that needs a parameter
@@ -187,6 +191,10 @@ for (const item of items) {
 - **Every check can fail.** Derive the expected value by hand and assert the outcome, not the
   arrangement. A boundary, empty, first, last or failure input belongs to one parameterised case
   or one property assertion, not to a case per permutation.
+- **An assertion establishes both successful observation and the observed value.** Never discard
+  the status of a fallible operation while asserting its output. For atomicity, exercise a
+  failure after an otherwise successful earlier step, not merely a refusal before mutation
+  begins.
 - **A fix is reproduced temporarily; a permanent case is earned.** The input that failed before
   the fix and passes after it is how the fix is proven, and a reproduction written during repair
   is expected to be absorbed by the case that now covers the class. Keeping it as permanent
@@ -220,3 +228,7 @@ for (const item of items) {
   Extend the check that should already cover the break rather than adding a near-duplicate, do not
   invent tests for behavior that is unchanged and already established, and state the checks you
   added or removed as you would state a size delta.
+- **Report implemented behavior, not intended behavior.** Trace each consequential completion
+  claim through the resulting implementation. A function name, comment, test name or passing
+  suite does not establish that its claimed contract exists. Distinguish complete, partial,
+  deferred and unverified behavior.
