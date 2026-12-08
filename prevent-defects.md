@@ -9,6 +9,17 @@ an absolute, it biases the default; keep an exception only when you can still na
 leaves open. The controlling principle: **if you cannot name the concrete defect a mechanism
 prevents, do not introduce the mechanism.**
 
+## Repair the property, not the reproduction
+
+- **Repair the violated property, not merely its reproduction.** A failing input exposes a
+  general invariant. Identify that invariant and examine every other path that depends on it,
+  rather than only the path the reproduction happened to take.
+- **When corrections accumulate around one mechanism, reassess the mechanism.** Successive
+  guards, special cases and iterations around the same mechanism are evidence that the
+  mechanism itself is wrong. Stop and re-derive its contract before adding another guard.
+- **A passing reproduction does not establish the algorithm's correctness.** It establishes
+  that one input now behaves. Say which property is proven and which remains unproven.
+
 ## Scope and proportionality
 
 - **Use the smallest mechanism that satisfies the demonstrated contract.** Do not introduce
