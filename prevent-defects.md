@@ -70,6 +70,21 @@ prevents, do not introduce the mechanism.**
   change.** A compatibility wrapper that keeps both alive needs a named consumer and a
   removal condition.
 
+## Obligations and configuration
+
+- **A mandatory transition happens whatever the outcome.** Destruction, revocation,
+  expiration, disconnection, source removal and forced retirement are not optional. Their
+  teardown runs even when the ordinary operation failed, was refused, or never completed, and
+  a terminal outcome is reported only after the underlying state has ended.
+- **Observation and preparation do not mutate authoritative state.** A function that reads,
+  validates, resolves, captures, serializes, previews or simulates returns a value. A mutation
+  to a registry, counter or cache inside it needs an explicit ownership, lifetime and failure
+  contract.
+- **Every supported configuration preserves the behavioral contract, not identical code.**
+  Code removed by a build mode, feature flag or dependency option cannot have been carrying a
+  validation, initialization or synchronization requirement. The configurations must agree on
+  observable behavior, not run the same instructions.
+
 ## Failures and state
 
 - **Every failure reaches someone who can act.** Propagate it; if you degrade deliberately,
@@ -122,6 +137,13 @@ catch (error) {
   intervening mutation, recursive call, callback, suspension and structural change. Reacquire
   through stable identity, or retain owned data, when validity cannot be established; weak
   ownership is not a lifetime guarantee.
+- **Reachable states are accepted states.** Where a state is serialized, persisted, migrated,
+  cloned, checkpointed, replayed or exported, every state a mutating operation can reach must
+  be accepted on restoration, not only the initial state; a narrower accepted set is the
+  finding.
+- **Distinct identities do not share a key.** Where two concepts happen to have equal
+  representations, name the equality relation each operation needs before a comparison,
+  canonicalization or fallback match treats them as the same.
 - **An invariant is derived from intent and preserved in every mutating path:** create,
   update, delete, merge, rollback, recovery.
 - **One rule has one home.** Merge only what changes together; a merge that needs a parameter
@@ -154,6 +176,12 @@ users.filter(user => allowed.has(user.id));
 
 - **Every persistent collection is bounded by construction** (a cap, an eviction or TTL,
   backpressure, retention) or has a stated reason it cannot outlive its input.
+- **A bound rejects only invalid work, or is an explicit operational contract.** For every cap,
+  budget or deadline, state the failure it prevents, the dimension it counts, whether ordinary
+  valid input can exhaust it, what survives exhaustion, and how the operation continues. A
+  **hidden or inappropriate** limit that refuses a supported workload is a defect, not a
+  safeguard; an explicit, configurable resource budget may legitimately refuse work that exceeds
+  the operational contract it states, and the contract must be discoverable rather than implied.
 
 ## Code shape
 
